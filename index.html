@@ -89,7 +89,7 @@
         vidSub: "Step-by-step walkthrough from QR Booking → Boat Dispatch → Jetty Gate → Multi-Currency Safe → Automated Accounting & CFO",
         simHeading: "📱 Try Each Role Live on Mobile or Desktop",
         tabs: [
-          { id: "sales", label: "1. Sales & QR", sub: "Hotel / Web / B2B", who: "Hotel Desk Reps, Lara (WhatsApp/Meta), Website & B2B Agencies", how: "Issues unique sequential QR vouchers in 15s, auto-fills hotel pickup time, logs deposit & REST due, and blocks over-limit B2B agency credit." },
+          { id: "sales", label: "1. Sales & QR", sub: "Hotel / Web / B2B", who: "Hotel Desk Reps, Lara (lara.care · +20 10 3399 1525 · info@seacollegediveclub.com), Website & B2B Agencies", how: "Issues unique sequential QR vouchers in 15s, auto-fills hotel pickup time, logs deposit & REST due, dispatches 1-click confirmations to Lara, and blocks over-limit B2B credit." },
           { id: "ops", label: "2. Operations", sub: "Boats & Transfers", who: "Operations Manager, Coastguard Officer & Transfer Drivers", how: "Assigns yachts & speedboats, enforces Max 4 Divers Per PADI Guide, syncs Coastguard passports, and auto-accrues external bus transfer fees." },
           { id: "jetty", label: "3. Travco Jetty", sub: "QR Gate & Gear", who: "Jetty Supervisor, Boat Captains, Dive Guides, Gear Room & Photo", how: "Scans guest QR before boarding (prevents unpaid REST leakage), adds Extra Intro / Photo upsells, scans S.C. gear tags, and triggers Ads ROAS." },
           { id: "safe", label: "4. Cashbox & FX", sub: "EGP / $ / € / £", who: "Branch Cashiers (Cyrene & Jetty) & Main Treasury", how: "Tracks live 4-currency drawers, imprest custodies, VISA POS (-2.5% MDR), and posts clean double-entry FX swaps instead of negative cash rows." },
@@ -105,7 +105,7 @@
         vidSub: "شرح عملي من إصدار فوتشر QR ← توزيع المراكب والترانسفير ← بوابة السقالة ← الخزينة والعملات ← القيود الآلية والإدارة المالية",
         simHeading: "📱 جرّب شاشة كل موظف وقسم بنفسك الآن",
         tabs: [
-          { id: "sales", label: "١. المبيعات والفوتشر", sub: "الفنادق / أونلاين / شركات", who: "مندوبو الفنادق · واتساب لارا · الموقع الإلكتروني · الشركات السياحية", how: "إصدار فوتشر رقمي متسلسل بكود QR في ١٥ ثانية، تحديد موعد التحرك تلقائياً، تسجيل العربون والباقي، ومنع تجاوز حد ائتمان الشركات السياحية." },
+          { id: "sales", label: "١. المبيعات والفوتشر", sub: "الفنادق / أونلاين / شركات", who: "مندوبو الفنادق · لارا (lara.care · +20 10 3399 1525 · info@seacollegediveclub.com) · الموقع والشركات", how: "إصدار فوتشر رقمي بكود QR في ١٥ ثانية، تحديد موعد التحرك، إرسال تنبيه فوري وتأكيد بضغطة واحدة للارا، ومنع تجاوز حد ائتمان الشركات." },
           { id: "ops", label: "٢. التشغيل والمراكب", sub: "توزيع المراكب والباصات", who: "مدير التشغيل · مسؤول التصاريح · سائقو الهاي اس والترانسفير", how: "توزيع الضيوف على المراكب والسبيد بوت، تطبيق قاعدة بحد أقصى ٤ غطاسين لكل مرشد بادي، وإثبات مستحقات باصات الترانسفير تلقائياً." },
           { id: "jetty", label: "٣. بوابة السقالة", sub: "مسح QR والباقي والعدة", who: "مشرف سقالة ترافكو · الكباتن والمرشدون · مسؤول العدة · التصوير", how: "مسح كود QR قبل الصعود لتحصيل أي مبلغ متبقٍ، إضافة اكسترا انترو أو تصوير، تسليم العدة بالرقم المسلسل، وإرسال تأكيد الإيراد للحملات الإعلانية." },
           { id: "safe", label: "٤. الخزينة والعملات", sub: "مصري / $ / € / £ / فيزا", who: "أمناء الخزينة (سيرين والسقالة) والخزينة الرئيسية", how: "متابعة حية لأرصدة العملات الأربع والعهد والفيزا، وتنفيذ قيد تحويل عملة مزدوج سليم بدلاً من تسجيل إيراد سالب." },
@@ -194,6 +194,12 @@
 
     const fmt = (n) => Math.round(Number(n || 0)).toLocaleString("en-US");
     const tr = (en, ar) => (lang === "ar" ? ar : en);
+    const escHtml = (s) => String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
     function showToast(msg, isError = false) {
       const el = document.getElementById("toast");
@@ -281,8 +287,8 @@
         boarding_status: "BOOKED", vessel_code: null, dive_guide: null
       });
       showToast(tr(
-        `✓ Digital Voucher ${vo_no} created! Total €${total_eur} · REST due at Jetty: ${rest_amt} ${paid_currency} · GL Balanced!`,
-        `✓ تم إصدار الفوتشر الرقمي ${vo_no} وترحيل القيد للخزينة! المتبقي للتحصيل بالسقالة: ${rest_amt} ${paid_currency}`
+        `✓ Digital Voucher ${vo_no} created! Total €${total_eur} · REST due at Jetty: ${rest_amt} ${paid_currency} · Alert sent to lara.care & info@seacollegediveclub.com · GL Balanced!`,
+        `✓ تم إصدار الفوتشر الرقمي ${vo_no} وإشعار lara.care و info@seacollegediveclub.com! المتبقي بالسقالة: ${rest_amt} ${paid_currency}`
       ));
       render();
     }
@@ -403,6 +409,35 @@
       else if (activeTab === "cfo") box.innerHTML = renderCFO();
     }
 
+    function buildVoucherDispatchLinks(v) {
+      const prod = state.products.find(p => p.code === v.product_code);
+      const prodName = prod ? prod.name_en : v.product_code;
+      const restLine = v.payment_status === "PAID"
+        ? "✅ Paid in full (€" + v.total_eur + ")"
+        : "💶 Collect REST at Jetty: " + v.rest_amount + " " + v.rest_currency;
+      const card = [
+        "🌊 *SEA COLLEGE DIVE CLUB · PADI 5★*",
+        "🎫 *Booking " + v.voucher_no + "* [" + v.qr_token + "]",
+        "📅 Date: " + v.trip_date + " · ⏰ Pickup: " + v.pickup_time,
+        "───────────────────────",
+        "👤 " + v.guest_name + " (" + v.nationality + ")",
+        "🏨 " + v.hotel_code + " · Rm " + v.room_no,
+        "👥 " + v.adults + " Adl" + (v.children ? " · " + v.children + " Chd" : ""),
+        "───────────────────────",
+        "*" + prodName + "*",
+        "💶 Total: €" + v.total_eur + " | " + restLine,
+        "───────────────────────",
+        "💼 Concierge: Lara (+20 10 3399 1525 · info@seacollegediveclub.com)"
+      ].join("\n");
+      const enc = encodeURIComponent(card);
+      const subj = encodeURIComponent("Confirmed Voucher: " + v.guest_name + " [" + v.voucher_no + "]");
+      return {
+        laraWa: "https://wa.me/201033991525?text=" + enc,
+        sayedWa: "",
+        laraMail: "mailto:info@seacollegediveclub.com?subject=" + subj + "&body=" + enc
+      };
+    }
+
     function renderSales() {
       const agencies = state.counterparties.filter(c => c.party_type === "AGENCY_AR");
       return `
@@ -413,7 +448,7 @@
               <label class="space-y-1"><span class="text-slate-500 font-semibold">${tr("Channel", "قناة البيع")}</span>
                 <select name="channel" class="w-full p-2 rounded-lg border border-slate-300 bg-slate-50">
                   <option value="HOTEL_DESK">Hotel Desk Rep</option>
-                  <option value="WHATSAPP_LARA">WhatsApp (Lara)</option>
+                  <option value="WHATSAPP_LARA">WhatsApp / Telegram (Lara +201033991525)</option>
                   <option value="WEBSITE_ONLINE">Website Direct</option>
                   <option value="AGENCY_B2B">B2B Agency (Credit Guard)</option>
                 </select>
@@ -456,7 +491,7 @@
               </label>
               <label class="space-y-1"><span class="text-slate-500 font-semibold">${tr("Sales Rep", "المندوب")}</span>
                 <select name="sales_rep" class="w-full p-2 rounded-lg border border-slate-300 bg-slate-50">
-                  <option>REP_1</option><option>REP_2</option><option>LARA_AI</option>
+                  <option>REP_1</option><option>REP_2</option><option value="LARA_AI">lara.care (Lara)</option>
                 </select>
               </label>
               <label class="space-y-1 col-span-2"><span class="text-slate-500 font-semibold">${tr("Deposit Paid Now (Auto-computes REST)", "العربون المحصل الآن (يحسب الباقي REST تلقائياً)")}</span>
@@ -475,21 +510,34 @@
               <span class="font-extrabold text-sm md:text-base">${tr("Live Digital Vouchers", "سجل الفوتشرات الرقمية الحية")}</span>
               <span class="text-xs text-slate-500">${state.vouchers.length} vouchers</span>
             </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 flex flex-wrap items-center justify-between gap-2">
+              <span><b class="text-[#0B1D2C]">${tr("Lara Direct Dispatch:", "إشعار لارا المباشر:")}</b> <span dir="ltr">lara.care</span> · <span dir="ltr">info@seacollegediveclub.com</span></span>
+              <span class="font-mono text-[10px] text-[#0A84A8]" dir="ltr">Lara +201033991525</span>
+            </div>
             <div class="space-y-2.5 max-h-96 overflow-y-auto">
-              ${state.vouchers.map(v => `
-                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <div>
-                    <div class="font-bold font-mono text-[#0B1D2C]">${v.voucher_no} <span class="text-[#0A84A8]">[${v.qr_token}]</span> · ${v.guest_name} (${v.adults} Adl)</div>
-                    <div class="text-slate-500">${v.product_code} · ${v.hotel_code} Rm ${v.room_no} · Pickup ${v.pickup_time}</div>
-                  </div>
-                  <div class="text-end">
-                    <div class="font-bold">€${v.total_eur} (${fmt(v.total_egp)} EGP)</div>
-                    <div class="font-mono font-bold ${v.payment_status === 'PAID' ? 'text-emerald-600' : 'text-[#E05A36]'}">
-                      ${v.payment_status === "PAID" ? "PAID ✓" : `REST: ${v.rest_amount} ${v.rest_currency}`} · ${v.boarding_status}
+              ${state.vouchers.map(v => {
+                const links = buildVoucherDispatchLinks(v);
+                return `
+                <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 space-y-2 text-xs">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div class="font-bold font-mono text-[#0B1D2C]">${escHtml(v.voucher_no)} <span class="text-[#0A84A8]">[${escHtml(v.qr_token)}]</span> · ${escHtml(v.guest_name)} (${escHtml(v.adults)} Adl)</div>
+                      <div class="text-slate-500">${escHtml(v.product_code)} · ${escHtml(v.hotel_code)} Rm ${escHtml(v.room_no)} · Pickup ${escHtml(v.pickup_time)}</div>
+                    </div>
+                    <div class="text-end">
+                      <div class="font-bold">€${escHtml(v.total_eur)} (${fmt(v.total_egp)} EGP)</div>
+                      <div class="font-mono font-bold ${v.payment_status === 'PAID' ? 'text-emerald-600' : 'text-[#E05A36]'}">
+                        ${v.payment_status === "PAID" ? "PAID ✓" : `REST: ${escHtml(v.rest_amount)} ${escHtml(v.rest_currency)}`} · ${escHtml(v.boarding_status)}
+                      </div>
                     </div>
                   </div>
+                  <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-200/70">
+                    <a href="${escHtml(links.laraWa)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-[#25D366]/15 border border-[#25D366]/40 text-[#0b5c2a] font-bold hover:bg-[#25D366]/25 transition">📲 ${tr("Lara", "لارا")}</a>
+                    ${links.sayedWa ? `<a href="${escHtml(links.sayedWa)}" target="_blank" rel="noopener" class="px-2 py-1 rounded-lg bg-sky-50 border border-sky-200 text-sky-900 font-semibold hover:bg-sky-100 transition">📲 ${tr("Sayed", "سيد")}</a>` : ""}
+                    <a href="${escHtml(links.laraMail)}" class="px-2 py-1 rounded-lg bg-slate-100 border border-slate-300 text-[#0B1D2C] font-semibold hover:bg-slate-200 transition" dir="ltr">✉️ info@</a>
+                  </div>
                 </div>
-              `).join("")}
+              `;}).join("")}
             </div>
           </div>
         </div>
@@ -504,8 +552,8 @@
             ${state.vouchers.map(v => `
               <div class="p-3 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs">
                 <div class="md:col-span-4">
-                  <div class="font-bold font-mono">${v.voucher_no} · ${v.guest_name} (${v.adults + v.children} PAX)</div>
-                  <div class="text-slate-500">${v.product_code} · Pickup ${v.pickup_time} · <b>${v.boarding_status}</b></div>
+                  <div class="font-bold font-mono">${escHtml(v.voucher_no)} · ${escHtml(v.guest_name)} (${Number(v.adults || 0) + Number(v.children || 0)} PAX)</div>
+                  <div class="text-slate-500">${escHtml(v.product_code)} · Pickup ${escHtml(v.pickup_time)} · <b>${escHtml(v.boarding_status)}</b></div>
                 </div>
                 <div class="md:col-span-3">
                   <select id="ves-${v.voucher_no}" class="w-full p-2 rounded-lg border border-slate-300 bg-slate-50">
@@ -543,8 +591,8 @@
             ${state.vouchers.map(v => `
               <div class="p-3 rounded-xl border border-slate-200 grid grid-cols-1 md:grid-cols-12 gap-2 items-center text-xs">
                 <div class="md:col-span-4">
-                  <div class="font-bold font-mono">${v.voucher_no} · ${v.guest_name}</div>
-                  <div class="text-slate-500">Boat: <b>${v.vessel_code || "Unassigned"}</b> · ${v.payment_status === "OPEN_REST" ? `<span class="text-[#E05A36] font-bold">Collect REST: ${v.rest_amount} ${v.rest_currency}</span>` : `<span class="text-emerald-600 font-bold">${v.payment_status}</span>`}</div>
+                  <div class="font-bold font-mono">${escHtml(v.voucher_no)} · ${escHtml(v.guest_name)}</div>
+                  <div class="text-slate-500">Boat: <b>${escHtml(v.vessel_code || "Unassigned")}</b> · ${v.payment_status === "OPEN_REST" ? `<span class="text-[#E05A36] font-bold">Collect REST: ${escHtml(v.rest_amount)} ${escHtml(v.rest_currency)}</span>` : `<span class="text-emerald-600 font-bold">${escHtml(v.payment_status)}</span>`}</div>
                 </div>
                 <div class="md:col-span-2">
                   <label class="block text-slate-500">+Extra Intro (€35)</label>

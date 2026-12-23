@@ -2,7 +2,7 @@
 
 Interactive bilingual (**العربية RTL** & **English LTR**) workflow simulator and video guide demonstrating how all 6 Sea College departments work together in real time:
 
-1. **Sales Desk, Concierge & B2B Agencies** — Unique QR Voucher (`VO.NO`), hotel zone pickup auto-fill, deposit & `REST` tracker, and automatic B2B credit-limit guard.
+1. **Sales Desk, Concierge & B2B Agencies** — Unique QR Voucher (`VO.NO`), hotel zone pickup auto-fill, deposit & `REST` tracker, 1-click dispatch to **Lara (`lara.care` · `+20 10 3399 1525` · `info@seacollegediveclub.com`)**, plus automatic B2B credit-limit guard.
 2. **Operations, Boat Manifest & Transfers** — Vessel assignment, Coastguard check-in sync, **Max 4 Divers Per PADI Guide** safety guard, and automated transfer supplier payables.
 3. **Travco Jetty Gate, Dive Guides, Gear & Photo** — QR boarding check (`REST` settlement), onboard upsells (`Extra Intro` / `Photo`), serialized `S.C #` gear tags, and Google/Meta ROAS trigger.
 4. **Cashier & Multi-Currency Treasury** — Live `EGP` / `USD` / `EUR` / `GBP` + `VISA POS` wallets, imprest custodies, and balanced double-entry FX currency swaps.
